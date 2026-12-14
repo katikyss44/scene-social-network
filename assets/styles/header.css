@@ -1,0 +1,240 @@
+.sidebar-user {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 2rem;
+  background-color: white;
+  padding: 1rem 1.2rem;
+  border-radius: 1.2rem;
+}
+
+.indicator {
+  margin-left: auto;
+  background: black;
+  color: white;
+  font-family: 'InterBold';
+  /* padding: 0.5rem 0.7rem; */
+  width: 1.8rem;
+  height: 1.8rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  padding: 0.4rem;
+}
+
+.sidebar-user__avatar {
+  height: 10rem;
+  border-radius: 50%;
+}
+
+.sidebar-user__name {
+  font-size: 1.4rem;
+}
+
+.sidebar-user__email {
+  color: gray;
+}
+
+/* menu */
+.sidebar-menu__list {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar-menu__link {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding: 0.8rem 1rem;
+  border-radius: 1rem;
+  text-decoration: none;
+  color: black;
+  background: white;
+}
+
+.sidebar-menu__link--active {
+  filter: invert(100%);
+}
+
+.sidebar-menu__icon {
+  height: 1.8rem;
+  margin-right: 0.8rem;
+}
+
+.layout-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  border-radius: 0 0 1rem 1rem;
+  padding-top: 1.5rem;
+  background: white;
+}
+
+.layout__actions {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+}
+
+.logo {
+  height: 4rem;
+  object-fit: contain;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s ease;
+  z-index: 10;
+}
+
+.menu {
+  position: relative;
+  display: none;
+}
+
+.burger-checkbox {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.burger {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 30;
+}
+
+.burger__lines,
+.burger__lines::before,
+.burger__lines::after {
+  display: block;
+  width: 100%;
+  height: 2.5px;
+  background: #000;
+  border-radius: 10px;
+  transition:
+    transform 0.28s ease,
+    opacity 0.2s ease,
+    top 0.28s ease;
+}
+
+.burger__lines {
+  position: relative;
+}
+
+.burger__lines::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 0;
+}
+
+.burger__lines::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 0;
+}
+
+.burger-checkbox:checked ~ .burger .burger__lines {
+  background: transparent;
+}
+.burger-checkbox:checked ~ .burger .burger__lines::before {
+  transform: translateY(6px) rotate(45deg);
+}
+.burger-checkbox:checked ~ .burger .burger__lines::after {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+.menu-list {
+  position: absolute;
+  top: calc(100% - 35px);
+  right: -10px;
+  width: 200px;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  background: rgb(236, 236, 236);
+  transform: translateX(110%) translateY(1rem);
+  transition:
+    transform 0.28s ease,
+    opacity 0.2s ease;
+  z-index: 20;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.burger-checkbox:checked ~ .menu-list {
+  transform: translateX(0) translateY(1rem);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.burger-checkbox:checked ~ .overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.menu-item {
+  display: block;
+  padding: 10px 16px;
+  color: white;
+  font-size: 16px;
+  text-align: center;
+  text-decoration: none;
+}
+.menu-item:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+@media (max-width: 1100px) {
+  .layout-header {
+    padding: 1rem 2.5rem;
+    padding-right: 1rem;
+  }
+  .menu {
+    display: block;
+  }
+}
+
+@media (max-width: 800px) {
+  .layout-header {
+    padding-right: 2.5rem;
+  }
+}
+
+@media (max-width: 750px) {
+  .logo {
+    height: 3rem;
+  }
+}
+
+@media (max-width: 550px) {
+  .logo {
+    height: 2.8rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .menu-list {
+    width: 180px;
+  }
+}

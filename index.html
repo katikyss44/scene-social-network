@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Scene — Лента</title>
+  <meta name="description" content="Scene социальная сеть для общения, публикации материалов, поиска друзей и обсуждения интересных тем на тематических форумах">
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Scene — социальная сеть" />
+  <meta property="og:description" content="Делитесь идеями, публикуйте фотографии, общайтесь и находите друзей в социальной сети Scene." />
+  <meta property="og:url" content="https://scene-social-network.vercel.app/" />
+  <meta property="og:image" content="https://scene-social-network.vercel.app//assets/imgs/post.png" />
+  <meta property="og:site_name" content="Scene" />
+  <meta property="og:locale" content="ru_RU" />
+  
+  <link rel="stylesheet" href="/assets/styles/header.css">
+  <link rel="stylesheet" href="/assets/styles/footer.css">
+  <link rel="stylesheet" href="/assets/styles/index.css">
+  <link rel="stylesheet" href="/assets/styles/main.css">
+  <link rel="shortcut icon" href="/assets/imgs/logo-icon.ico" type="image/x-icon">
+</head>
+<body>
+  <div class="page">
+
+    <header class="layout-header wrapper">
+      <a href="/" class="logo-link" aria-label="Home">
+        <img src="/assets/imgs/logo.png" alt="logo" class="logo" />
+    </a>
+
+    <div class="layout__actions">
+      <a href="login.html" id="loginBtn" class="btn-secondary" type="button">Вход</a>
+      
+      <div class="menu">
+        <input type="checkbox" id="burger-checkbox" class="burger-checkbox" />
+        <label for="burger-checkbox" class="overlay" aria-hidden="true"></label>
+        
+        <label for="burger-checkbox" class="burger" role="button" aria-label="Toggle menu" tabindex="0">
+          <span class="burger__lines" aria-hidden="true"></span>
+        </label>
+        
+        <div class="menu-list" role="dialog" aria-label="Menu">
+          <div class="sidebar-user">
+            <img src="/assets/imgs/avatar.png" alt="User avatar" class="sidebar-user__avatar" />
+            <p class="sidebar-user__name">Анастасия Иванова</p>
+            <p class="sidebar-user__email">ivanova@mail.ru</p>
+          </div>
+          
+          <nav class="sidebar-menu">
+            <ul class="sidebar-menu__list">
+              <li class="sidebar-menu__item">
+                <a href="/index.html" class="sidebar-menu__link sidebar-menu__link--active">
+                  <img src="/assets/imgs/news_feed.png" class="sidebar-menu__icon" alt="" />
+                  <span class="sidebar-menu__text">Лента</span>
+                </a>
+              </li>
+              
+              <li class="sidebar-menu__item">
+                <a href="/chats.html" class="sidebar-menu__link">
+                  <img src="/assets/imgs/message.png" class="sidebar-menu__icon" alt="" />
+                  <span class="sidebar-menu__text">Сообщения</span>
+                  <span class="indicator" aria-hidden="true">3</span>
+                </a>
+              </li>
+              
+              <li class="sidebar-menu__item">
+                <a href="/friends.html" class="sidebar-menu__link">
+                  <img src="/assets/imgs/friends.png" class="sidebar-menu__icon" alt="" />
+                  <span class="sidebar-menu__text">Друзья</span>
+                </a>
+              </li>
+              
+              <li class="sidebar-menu__item">
+                <a href="/forums.html" class="sidebar-menu__link">
+                  <img src="/assets/imgs/forums.png" class="sidebar-menu__icon" alt="" />
+                  <span class="sidebar-menu__text">Форумы</span>
+                </a>
+              </li>
+              
+              <li class="sidebar-menu__item">
+                <a href="/settings.html" class="sidebar-menu__link">
+                  <img src="/assets/imgs/settings.png" class="sidebar-menu__icon" alt="" />
+                  <span class="sidebar-menu__text">Настройки</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </header>
+  
+  <div class="layout wrapper">
+    <!-- Profile modal (hidden by default) -->
+    <div id="profileModal" class="modal" aria-hidden="true">
+      <div class="profile">
+        <div class="profile__header">
+          <img id="closeProfile" src="/assets/imgs/cross.png" alt="Закрыть" class="cross-img" />
+          <div class="profile__info">
+            <img src="/assets/imgs/user-2.png" alt="" class="profile__image" />
+            <p class="profile__user-name">Михаил Кондратьев</p>
+            <div class="profile__meta">
+              <div class="stat">
+                <p>30</p>
+                <p>постов</p>
+              </div>
+              
+              <div class="line"></div>
+              
+              <div class="stat">
+                <p>45</p>
+                <p>друзей</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="profile__actions">
+            <button class="btn-primary">Добавить в друзья</button>
+            <button class="btn-secondary">
+              <img src="/assets/imgs/message.png" alt="" class="btn-image" />
+              Написать сообщение
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Left sidebar -->
+    <aside class="layout__sidebar sidebar--left">
+      <div class="sidebar-user">
+        <img src="/assets/imgs/avatar.png" alt="Аватар пользователя" class="sidebar-user__avatar" id="sidebarAvatar" />
+        <p class="sidebar-user__name" id="sidebarName">Анастасия Иванова</p>
+        <p class="sidebar-user__email">ivanova@mail.ru</p>
+      </div>
+      
+      <nav class="sidebar-menu" aria-label="Главная навигация">
+        <ul class="sidebar-menu__list">
+          <li class="sidebar-menu__item">
+            <a href="/index.html" class="sidebar-menu__link sidebar-menu__link--active" data-action="go" data-target="/">
+              <img src="/assets/imgs/news_feed.png" class="sidebar-menu__icon" alt="Иконка ленты" />
+              <span class="sidebar-menu__text">Лента</span>
+            </a>
+          </li>
+          
+          <li class="sidebar-menu__item">
+            <a href="/chats.html" class="sidebar-menu__link" data-action="go" data-target="/chats">
+              <img src="/assets/imgs/message.png" class="sidebar-menu__icon" alt="Иконка сообщений" />
+              <span class="sidebar-menu__text">Сообщения</span>
+              <span class="indicator" aria-hidden="true">3</span>
+            </a>
+          </li>
+          
+          <li class="sidebar-menu__item">
+            <a href="/friends.html" class="sidebar-menu__link" data-action="go" data-target="/friends">
+              <img src="/assets/imgs/friends.png" class="sidebar-menu__icon" alt="Иконка друзей" />
+              <span class="sidebar-menu__text">Друзья</span>
+            </a>
+          </li>
+          
+          <li class="sidebar-menu__item">
+            <a href="/forums.html" class="sidebar-menu__link" data-action="go" data-target="/forums">
+              <img src="/assets/imgs/forums.png" class="sidebar-menu__icon" alt="Иконка форумов" />
+              <span class="sidebar-menu__text">Форумы</span>
+            </a>
+          </li>
+          
+          <li class="sidebar-menu__item">
+            <a href="/settings.html" class="sidebar-menu__link" data-action="go" data-target="/settings">
+              <img src="/assets/imgs/settings.png" class="sidebar-menu__icon" alt="Иконка настроек" />
+              <span class="sidebar-menu__text">Настройки</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+    
+    <!-- Main content -->
+    <main class="layout__content content" role="main">
+      <div class="content__header">
+        <h3 class="content__title">Лента</h3>
+        
+        <div class="content__filters" role="tablist" aria-label="Фильтры ленты">
+          <p class="content__filter">Недавние</p>
+          <p class="content__filter content__filter--active">Друзья</p>
+          <p class="content__filter">Популярное</p>
+        </div>
+      </div>
+      
+      <div class="content__share">
+        <img src="/assets/imgs/avatar.png" alt="Аватар" class="input-miniature" />
+        <a href="create-post.html" class="input__section">
+          <input
+          type="text"
+          class="input"
+          placeholder="Поделиться чем-нибудь"
+          id="createPostInput"
+          readonly
+          />
+          <img src="/assets/imgs/smile.png" alt="Эмодзи" class="input__icon" />
+        </a>
+      </div>
+      
+      <div class="posts" id="postsContainer">
+        <!-- Посты (копия структуры вашего SFC) -->
+        <div class="post">
+          <div class="post__header">
+            <div class="post__user-info">
+              <img src="/assets/imgs/user-3.png" alt="Аватар пользователя" class="post__avatar open-profile" />
+              <div class="post__details">
+                <p class="post__user-name open-profile">Яна Петрова</p>
+                <p class="post__date">1 февраля 2026</p>
+              </div>
+            </div>
+            
+            <div class="post__tags">
+              <p class="post__tag">#путешествия</p>
+              <p class="post__tag">#природа</p>
+            </div>
+          </div>
+          
+          <p class="post__text">
+            Поход — это лучший способ забыть о суете и почувствовать себя частью природы 🌿. Шаг за
+            шагом ты идёшь по тропе, вдыхаешь свежий воздух, слушаешь шум ветра и пение птиц 🏞️.
+            Вокруг горы, реки, зелёные леса и бесконечное небо — и в этот момент понимаешь,
+            насколько мир красив 🌅. Такие моменты заряжают энергией, дарят свободу и оставляют
+            тёплые воспоминания надолго ⛺🔥
+          </p>
+          
+          <div class="post__media">
+            <img src="/assets/imgs/post.png" alt="Пост изображение"
+            class="post__img" 
+            width="416.525px"
+            height="180px"
+            loading="lazy" 
+            decoding="async"/>
+
+            <img src="/assets/imgs/post-2.png" alt="Пост изображение" class="post__img" loading="lazy" decoding="async"/>
+            <div class="post__img-more">
+              <img src="/assets/imgs/post-1.png" alt="Пост изображение" class="post__img" loading="lazy" decoding="async"/>
+              <p class="post__img-number">+10</p>
+            </div>
+          </div>
+          
+          <div class="post__actions">
+            <button class="post__btn">
+              <img src="/assets/imgs/like.png" alt="Лайк" class="post__btn-img" />
+              <span id="likes"> 0 </span>
+            </button>
+            
+            <button class="post__btn">
+              <img src="/assets/imgs/comments.png" alt="Комментарии" class="post__btn-img" />
+              <span> 20 </span>
+            </button>
+            
+            <div class="post__btn post__btn-secondary">
+              <img src="/assets/imgs/views.png" alt="Просмотры" class="post__btn-img" />
+              <span> 123 </span>
+            </div>
+            <button class="post__btn share-btn" type="button">
+  <span>Поделиться</span>
+</button>
+          </div>
+        </div>
+        
+        <!-- второй пост -->
+        <div class="post">
+          <div class="post__header">
+            <div class="post__user-info">
+              <img src="/assets/imgs/user-2.png" alt="Аватар пользователя" class="post__avatar open-profile" />
+              <div class="post__details">
+                <p class="post__user-name open-profile">Михаил Кондратьев</p>
+                <p class="post__date">1 февраля 2026</p>
+              </div>
+            </div>
+
+            <div class="post__tags">
+              <p class="post__tag">#путешествия</p>
+            </div>
+          </div>
+
+          <p class="post__text">
+            Уличная жизнь города кипит — неоновый свет, шаги прохожих, шум и запах свежего кофе. Я
+            испытал прилив адреналина, просто гуляя по толпе. На каждом углу чувствуется дух
+            приключения. Это громко, это хаотично, но невероятно красиво — городское сердце, которое
+            заставляет верить, что возможно всё.
+          </p>
+
+          <div class="post__media">
+            <img src="/assets/imgs/post2.png" alt="Пост изображение" class="post__img" loading="lazy" decoding="async"/>
+          </div>
+
+          <div class="post__actions">
+            <button class="post__btn">
+              <img src="/assets/imgs/like.png" alt="Сердце" class="post__btn-img heart" />
+              <span id="likes"> 0 </span>
+            </button>
+
+            <button class="post__btn">
+              <img src="/assets/imgs/comments.png" alt="Комментарии" class="post__btn-img" />
+              <span> 20 </span>
+            </button>
+
+            <div class="post__btn post__btn-secondary">
+              <img src="/assets/imgs/views.png" alt="Просмотры" class="post__btn-img" />
+              <span> 123 </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- третий пост -->
+        <div class="post">
+          <div class="post__header">
+            <div class="post__user-info">
+              <img src="/assets/imgs/user-4.png" alt="Аватар пользователя" class="post__avatar open-profile" />
+              <div class="post__details">
+                <p class="post__user-name open-profile">Александра Мунова</p>
+                <p class="post__date">1 февраля 2026</p>
+              </div>
+            </div>
+            <!-- <div class="post__tags">
+              <p class="post__tag">#театр</p>
+              <p class="post__tag">#город</p>
+              <p class="post__tag">#музыка</p>
+            </div> -->
+          </div>
+
+          <p class="post__text">
+            Свет погас, в зале воцарилась тишина, и вдруг — магия! Моё сердце замерло, когда занавес
+            медленно поднялся. Живая сцена — это чистая энергия: эмоции, мощные голоса и
+            впечатляющая сценография. Я был полностью заворожён от начала до конца. Браво актёрам —
+            незабываемое представление!
+          </p>
+
+          <div class="post__media">
+            <img src="/assets/imgs/post3-1.png" alt="Пост изображение" class="post__img" loading="lazy" decoding="async"/>
+            <img src="/assets/imgs/post3-2.png" alt="Пост изображение" class="post__img" loading="lazy" decoding="async"/>
+          </div>
+
+          <div class="post__actions">
+            <button class="post__btn">
+              <img src="/assets/imgs/like.png" alt="Сердце" class="post__btn-img heart" />
+              <span id="likes"> 0 </span>
+            </button>
+
+            <button class="post__btn">
+              <img src="/assets/imgs/comments.png" alt="Комментарии" class="post__btn-img" />
+              <span> 20 </span>
+            </button>
+
+            <div class="post__btn post__btn-secondary">
+              <img src="/assets/imgs/views.png" alt="Просмотры" class="post__btn-img" />
+              <span> 123 </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pagination" aria-label="Пагинация">
+        <button class="page-number btn-secondary">Назад</button>
+        <button class="page-number btn-secondary">1</button>
+        <button class="page-number btn-secondary">2</button>
+        <button class="page-number btn-primary">3</button>
+        <button class="page-number btn-secondary">...</button>
+        <button class="page-number btn-secondary">10</button>
+        <button class="page-number btn-secondary">Далее</button>
+      </div>
+    </main>
+
+    <!-- Right sidebar -->
+    <aside class="layout__sidebar sidebar--right">
+      <div class="sidebar__block">
+        <h3 class="sidebar__title">Предложения</h3>
+        <div class="suggestions">
+          <div class="suggestions__item">
+            <img src="/assets/imgs/user-3.png" class="suggestions__avatar open-profile" alt="John Doe" />
+            <p class="suggestions__name open-profile">Яна Петрова</p>
+            <button class="btn-primary suggestions__button">Подписаться</button>
+          </div>
+          <div class="suggestions__item">
+            <img src="/assets/imgs/user-4.png" class="suggestions__avatar open-profile" alt="John Doe" />
+            <p class="suggestions__name open-profile">Александра Мунова</p>
+            <button class="btn-primary suggestions__button">Подписаться</button>
+          </div>
+          <div class="suggestions__item">
+            <img src="/assets/imgs/user-2.png" class="suggestions__avatar open-profile" alt="John Doe" />
+            <p class="suggestions__name open-profile">Михаил Кондратьев</p>
+            <button class="btn-primary suggestions__button">Подписаться</button>
+          </div>
+          <div class="suggestions__link" id="showAllFriends">Показать всех</div>
+        </div>
+      </div>
+
+      <div class="sidebar__block">
+        <h3 class="sidebar__title">Рекомендации</h3>
+        <div class="recommendations">
+          <div class="recommendations__item">
+            <img src="/assets/imgs/cooking.png" class="recommendations__image recommendations__image--rounded" alt="Кулинария" />
+            <p class="recommendations__title">Кулинария</p>
+          </div>
+          <div class="recommendations__item">
+            <img src="/assets/imgs/gaming.png" class="recommendations__image" alt="Игры" />
+            <p class="recommendations__title">Игры</p>
+          </div>
+          <div class="recommendations__item">
+            <img src="/assets/imgs/music.png" class="recommendations__image" alt="Музыка" />
+            <p class="recommendations__title">Музыка</p>
+          </div>
+          <div class="recommendations__item">
+            <img src="/assets/imgs/gadgets.png" class="recommendations__image recommendations__image--rounded" alt="Гаджеты" />
+            <p class="recommendations__title">Гаджеты</p>
+          </div>
+        </div>
+        <div class="recommendations__link" id="showAllForums">Показать все</div>
+      </div>
+    </aside>
+  </div>
+  <footer class="footer wrapper" role="contentinfo" aria-label="Footer">
+  <div class="footer-container">
+
+    <div class="brand">
+      <a href="/" class="logo-link" aria-label="Home">
+        <img src="/assets/imgs/logo.png" alt="logo" class="logo" />
+      </a>
+      <p class="brand-desc">Социальная платформа — делитесь идеями, общайтесь и находите друзей.</p>
+    </div>
+
+    <div class="nav" role="navigation" aria-label="Footer navigation">
+      <div class="nav-group">
+        <ul class="nav-list">
+          <li><a href="/index.html" class="nav-link" data-route="/">Лента</a></li>
+          <li><a href="/forums.html" class="nav-link" data-route="/forums">Форумы</a></li>
+          <li><a href="/create-post.html" class="nav-link" data-route="/create-post">Создать пост</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-group">
+        <ul class="nav-list">
+          <li><a href="/chats.html" class="nav-link" data-route="/chats">Сообщения</a></li>
+          <li><a href="/friends.html" class="nav-link" data-route="/friends">Друзья</a></li>
+          <li><a href="/settings.html" class="nav-link" data-route="/settings">Настройки</a></li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <div class="legal">© <span id="footer-year"></span> Все права защищены 2026</div>
+  </div>
+</footer>
+</div>
+<script src="/assets/js/index.js" defer></script>
+</body>
+</html>

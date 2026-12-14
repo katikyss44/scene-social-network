@@ -1,0 +1,114 @@
+/* Страница ошибки 404 */
+
+.error-page {
+  gap: 2rem;
+}
+
+.error-header {
+  flex-shrink: 0;
+}
+
+.error-header__nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.error-header__link {
+  color: #111;
+  text-decoration: none;
+  font-weight: 600;
+  transition: opacity 0.2s ease;
+}
+
+.error-header__link:hover {
+  opacity: 0.6;
+}
+
+.error-main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+.error-card {
+  width: 100%;
+  max-width: 760px;
+  padding: 4rem 3rem;
+  border-radius: 1.5rem;
+  background: #fff;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+}
+
+.error-card__code {
+  margin-bottom: 0.5rem;
+  color: #111;
+  font-family: "InterBold";
+  font-size: clamp(5rem, 14vw, 9rem);
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+
+.error-card__title {
+  margin-bottom: 1rem;
+  color: #111;
+  font-family: "InterBold";
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+}
+
+.error-card__text {
+  max-width: 540px;
+  margin: 0 auto;
+  color: #666;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.error-card__actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.error-card__actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+
+.error-card__hint {
+  margin-top: 2rem;
+  color: #888;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 650px) {
+  .error-header__nav {
+    display: none;
+  }
+
+  .error-main {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .error-card {
+    padding: 3rem 1.25rem;
+  }
+
+  .error-card__actions {
+    flex-direction: column;
+  }
+
+  .error-card__actions a {
+    width: 100%;
+  }
+}

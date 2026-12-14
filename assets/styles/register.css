@@ -1,0 +1,303 @@
+.register-page {
+  min-height: 100vh;
+  padding: 7% 1rem;
+  padding-bottom: 1rem;
+  color: #0f1724;
+  position: relative;
+}
+
+/* Card */
+.register-card {
+  width: 100%;
+  border-radius: 1rem;
+  max-width: 520px;
+  background: #ffffff;
+  padding: 1rem;
+  box-shadow: 0 8px 30px rgba(16, 24, 40, 0.06);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  position: absolute;
+}
+
+/* Header */
+.register-header {
+  text-align: center;
+  margin-bottom: 4px;
+}
+.register-header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #0b1220;
+}
+.subtitle {
+  margin: 6px 0 0;
+  font-size: 0.95rem;
+  color: #475569;
+}
+
+/* Social buttons */
+.socials {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 1.5rem;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.14s ease,
+    box-shadow 0.14s ease,
+    opacity 0.14s ease;
+  box-sizing: border-box;
+  border: 1px solid rgb(195, 195, 195);
+}
+
+.btn-google {
+  background: #ffffff;
+  color: #202124;
+  border: 1px solid rgb(195, 195, 195);
+}
+.btn-google .btn-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+}
+
+.btn-github {
+  background: #ffffff;
+  color: #000000;
+}
+.btn-github .btn-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+}
+.btn:active {
+  transform: translateY(-1px);
+}
+
+/* Divider */
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 6px 0;
+  color: #94a3b8;
+  font-weight: 600;
+}
+.divider span {
+  background: #ffffff;
+  padding: 0 12px;
+  font-size: 0.8rem;
+}
+
+/* Form */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+.label-text {
+  color: #475569;
+  font-weight: 600;
+}
+
+.two-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* Inputs */
+.input {
+  height: 44px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #e6e9ef;
+  background: #fff;
+  box-sizing: border-box;
+  font-size: 0.95rem;
+  color: #0b1220;
+  outline: none;
+  border-radius: 1rem;
+  transition:
+    box-shadow 0.12s ease,
+    border-color 0.12s ease;
+}
+.input:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 6px 18px rgba(255, 122, 0, 0.08);
+}
+
+/* Checkbox row */
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: #475569;
+}
+.checkbox input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+}
+
+.btn-submit {
+  margin-top: 6px;
+  width: 100%;
+  border-radius: 3rem;
+  padding: 12px 14px;
+  border: none;
+  background: var(--primary-color);
+  color: #ffffff;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.btn-submit:hover {
+  /* transform: translateY(-2px); */
+  background: var(--secondary-color);
+  color: var(--primary-color);
+  box-shadow: 0 10px 24px rgba(255, 122, 0, 0.12);
+}
+
+/* Footer */
+.signup-line {
+  text-align: center;
+  margin-top: 6px;
+  font-size: 0.9rem;
+  color: #64748b;
+}
+.signup-line .link {
+  color: var(--primary-color);
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+.signup-line .link:hover {
+  text-decoration: underline;
+}
+
+.field-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: space-between;
+  height: 2.5rem;
+}
+.input-img {
+  object-fit: contain;
+  padding: 10px;
+  height: 100%;
+  cursor: pointer;
+  border-radius: 0.5rem;
+  border: 1px solid #e6e9ef;
+}
+
+
+
+/* Компактное оформление регистрации */
+.register-card {
+    max-width: 460px;
+    padding: 14px;
+    gap: 6px;
+}
+
+.register-header h1 {
+    font-size: 1.4rem;
+}
+
+.register-header {
+    margin-bottom: 2px;
+}
+
+.register-header .subtitle {
+    font-size: 0.85rem;
+    margin-top: 4px;
+}
+
+.auth-form {
+    gap: 9px;
+}
+
+.field {
+    gap: 5px;
+    font-size: 0.82rem;
+}
+
+.input {
+    height: 39px;
+    padding: 8px 11px;
+    font-size: 0.9rem;
+}
+
+.btn-google {
+    padding: 7px 12px;
+}
+
+.btn-google .btn-icon {
+    width: 29px;
+    height: 29px;
+}
+
+.divider {
+    margin: 3px 0;
+}
+
+.checkbox {
+    font-size: 0.82rem;
+}
+
+.btn-primary,
+.btn-submit {
+    padding: 10px 12px;
+    font-size: 0.9rem;
+}
+
+.signup-line {
+    margin-top: 3px;
+    font-size: 0.82rem;
+}
+
+@media (max-width: 550px) {
+    .register-page {
+        padding: 16px;
+    }
+
+    .register-card {
+        max-width: 100%;
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+        margin: 0 auto;
+    }
+}

@@ -1,0 +1,14 @@
+User-agent: *
+Disallow: /admin.php
+Disallow: /login.php
+Disallow: /register.php
+Disallow: /settings.html
+Disallow: /chats.html
+Disallow: /conversation.html
+Disallow: /create-post.html
+
+Disallow: /index.html
+
+Allow: /
+
+Sitemap: https://scene-social-network.vercel.app/sitemap.xml

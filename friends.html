@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Друзья</title>
+    <meta name="description" content="Раздел друзей социальной сети Scene. Просматривайте пользователей и находите новых знакомых.">
+    <link rel="stylesheet" href="/assets/styles/friends.css">
+    <link rel="stylesheet" href="/assets/styles/index.css">
+    <link rel="stylesheet" href="/assets/styles/main.css">
+    <link rel="stylesheet" href="/assets/styles/header.css">
+    <link rel="stylesheet" href="/assets/styles/footer.css">
+    <link rel="shortcut icon" href="/assets/imgs/logo-icon.ico" type="image/x-icon">
+</head>
+<body>
+  <div class="page">
+    <header class="layout-header wrapper">
+        <a href="/" class="logo-link" aria-label="Home">
+        <img src="/assets/imgs/logo.png" alt="logo" class="logo" />
+        </a>
+
+        <div class="layout__actions">
+        <a href="login.html" id="loginBtn" class="btn-secondary" type="button">Вход</a>
+
+        <div class="menu">
+            <input type="checkbox" id="burger-checkbox" class="burger-checkbox" />
+            <label for="burger-checkbox" class="overlay" aria-hidden="true"></label>
+
+            <label for="burger-checkbox" class="burger" role="button" aria-label="Toggle menu" tabindex="0">
+            <span class="burger__lines" aria-hidden="true"></span>
+            </label>
+
+            <div class="menu-list" role="dialog" aria-label="Menu">
+            <div class="sidebar-user">
+                <img src="/assets/imgs/avatar.png" alt="User avatar" class="sidebar-user__avatar" />
+                <p class="sidebar-user__name">Анастасия Иванова</p>
+                <p class="sidebar-user__email">ivanova@mail.ru</p>
+            </div>
+
+            <nav class="sidebar-menu" role="navigation" aria-label="Sidebar navigation">
+                <ul class="sidebar-menu__list">
+                <li class="sidebar-menu__item">
+                    <a href="/index.html" class="sidebar-menu__link" data-route="/">
+                    <img src="/assets/imgs/news_feed.png" class="sidebar-menu__icon" alt="" />
+                    <span class="sidebar-menu__text">Лента</span>
+                    </a>
+                </li>
+
+                <li class="sidebar-menu__item">
+                    <a href="/chats.html" class="sidebar-menu__link" data-route="/chats">
+                    <img src="/assets/imgs/message.png" class="sidebar-menu__icon" alt="" />
+                    <span class="sidebar-menu__text">Сообщения</span>
+                    <span class="indicator" aria-hidden="true">3</span>
+                    </a>
+                </li>
+
+                <li class="sidebar-menu__item">
+                    <a href="/friends.html" class="sidebar-menu__link sidebar-menu__link--active" data-route="/friends">
+                    <img src="/assets/imgs/friends.png" class="sidebar-menu__icon" alt="" />
+                    <span class="sidebar-menu__text">Друзья</span>
+                    </a>
+                </li>
+
+                <li class="sidebar-menu__item">
+                    <a href="/forums.html" class="sidebar-menu__link" data-route="/forums">
+                    <img src="/assets/imgs/forums.png" class="sidebar-menu__icon" alt="" />
+                    <span class="sidebar-menu__text">Форумы</span>
+                    </a>
+                </li>
+
+                <li class="sidebar-menu__item">
+                    <a href="/settings.html" class="sidebar-menu__link" data-route="/settings">
+                    <img src="/assets/imgs/settings.png" class="sidebar-menu__icon" alt="" />
+                    <span class="sidebar-menu__text">Настройки</span>
+                    </a>
+                </li>
+                </ul>
+            </nav>
+            </div>
+        </div>
+        </div>
+    </header>
+    <div class="layout wrapper">
+
+    <!-- Left sidebar -->
+    <aside class="layout__sidebar sidebar--left">
+      <div class="sidebar-user">
+        <img src="/assets/imgs/avatar.png" alt="Аватар пользователя" class="sidebar-user__avatar" id="sidebarAvatar" />
+        <p class="sidebar-user__name" id="sidebarName">Анастасия Иванова</p>
+        <p class="sidebar-user__email">ivanova@mail.ru</p>
+      </div>
+
+      <nav class="sidebar-menu" aria-label="Главная навигация">
+        <ul class="sidebar-menu__list">
+          <li class="sidebar-menu__item">
+            <a href="/index.html" class="sidebar-menu__link" data-action="go" data-target="/">
+              <img src="/assets/imgs/news_feed.png" class="sidebar-menu__icon" alt="Иконка ленты" />
+              <span class="sidebar-menu__text">Лента</span>
+            </a>
+          </li>
+
+          <li class="sidebar-menu__item">
+            <a href="/chats.html" class="sidebar-menu__link" data-action="go" data-target="/chats">
+              <img src="/assets/imgs/message.png" class="sidebar-menu__icon" alt="Иконка сообщений" />
+              <span class="sidebar-menu__text">Сообщения</span>
+              <span class="indicator" aria-hidden="true">3</span>
+            </a>
+          </li>
+
+          <li class="sidebar-menu__item">
+            <a href="/friends.html" class="sidebar-menu__link sidebar-menu__link--active" data-action="go" data-target="/friends">
+              <img src="/assets/imgs/friends.png" class="sidebar-menu__icon" alt="Иконка друзей" />
+              <span class="sidebar-menu__text">Друзья</span>
+            </a>
+          </li>
+
+          <li class="sidebar-menu__item">
+            <a href="/forums.html" class="sidebar-menu__link" data-action="go" data-target="/forums">
+              <img src="/assets/imgs/forums.png" class="sidebar-menu__icon" alt="Иконка форумов" />
+              <span class="sidebar-menu__text">Форумы</span>
+            </a>
+          </li>
+
+          <li class="sidebar-menu__item">
+            <a href="/settings.html" class="sidebar-menu__link" data-action="go" data-target="/settings">
+              <img src="/assets/imgs/settings.png" class="sidebar-menu__icon" alt="Иконка настроек" />
+              <span class="sidebar-menu__text">Настройки</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <p class="content__title">Друзья</p>
+
+      <div class="content__search">
+        <input type="text" class="search-input" placeholder="Search" />
+        <img src="/assets/imgs/search.png" alt="" class="search-icon" />
+      </div>
+
+      <div class="content__invitations">
+        <p class="invitation__title">Входящие приглашения</p>
+        <div class="invitations">
+          <div class="invitation">
+            <img
+              src="/assets/imgs/user-3.png"
+              
+              alt=""
+              class="invitation__user-avatar"
+            />
+
+            <div class="user-info">
+              <p class="invitation__user-name" >Яна Петрова</p>
+              <div class="actions">
+                <button class="btn-g">Добавить</button>
+                <button class="btn-r">Убрать</button>
+              </div>
+            </div>
+          </div>
+          <div class="invitation">
+            <img
+              src="/assets/imgs/user-4.png"
+              
+              alt=""
+              class="invitation__user-avatar"
+            />
+
+            <div class="user-info">
+              <p class="invitation__user-name" >Александра Мунова</p>
+              <div class="actions">
+                <button class="btn-g">Добавить</button>
+                <button class="btn-r">Убрать</button>
+              </div>
+            </div>
+          </div>
+          <div class="invitation">
+            <img
+              src="/assets/imgs/user-2.png"
+              
+              alt=""
+              class="invitation__user-avatar"
+            />
+
+            <div class="user-info">
+              <p class="invitation__user-name" >Михаил Кондратьев</p>
+              <div class="actions">
+                <button class="btn-g">Добавить</button>
+                <button class="btn-r">Убрать</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="line-friends"></div>
+
+      <div class="friends">
+        <div class="friend">
+          <div class="friend__info">
+            <img src="/assets/imgs/user-4.png" alt="" class="friend__avatar" />
+            <p class="friend__name">Александра Мунова</p>
+          </div>
+          <img src="/assets/imgs/chat.png" alt="" class="chat-icon" />
+        </div>
+
+        <div class="friend">
+          <div class="friend__info">
+            <img src="/assets/imgs/user-2.png" alt="" class="friend__avatar" />
+            <p class="friend__name">Михаил Кондратьев</p>
+          </div>
+          <img src="/assets/imgs/chat.png" alt="" class="chat-icon" />
+        </div>
+
+        <div class="friend">
+          <div class="friend__info">
+            <img src="/assets/imgs/user-3.png" alt="" class="friend__avatar" />
+            <p class="friend__name">Яна Петрова</p>
+          </div>
+          <img src="/assets/imgs/chat.png" alt="" class="chat-icon" />
+        </div>
+
+        <div class="friend">
+          <div class="friend__info">
+            <img src="/assets/imgs/user-2.png" alt="" class="friend__avatar" />
+            <p class="friend__name">Михаил Кондратьев</p>
+          </div>
+          <img src="/assets/imgs/chat.png" alt="" class="chat-icon" />
+        </div>
+
+        <div class="friend">
+          <div class="friend__info">
+            <img src="/assets/imgs/user-2.png" alt="" class="friend__avatar" />
+            <p class="friend__name">Михаил Кондратьев</p>
+          </div>
+          <img src="/assets/imgs/chat.png" alt="" class="chat-icon" />
+        </div>
+
+        <div class="friend">
+          <div class="friend__info">
+            <img src="/assets/imgs/user-4.png" alt="" class="friend__avatar" />
+            <p class="friend__name">Александра Мунова</p>
+          </div>
+          <img src="/assets/imgs/chat.png" alt="" class="chat-icon" />
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer wrapper" role="contentinfo" aria-label="Footer">
+  <div class="footer-container">
+
+    <div class="brand">
+      <a href="/" class="logo-link" aria-label="Home">
+        <img src="/assets/imgs/logo.png" alt="logo" class="logo" />
+      </a>
+      <p class="brand-desc">Социальная платформа — делитесь идеями, общайтесь и находите друзей.</p>
+    </div>
+
+    <div class="nav" role="navigation" aria-label="Footer navigation">
+      <div class="nav-group">
+        <ul class="nav-list">
+          <li><a href="/index.html" class="nav-link" data-route="/">Лента</a></li>
+          <li><a href="/forums.html" class="nav-link" data-route="/forums">Форумы</a></li>
+          <li><a href="/create-post.html" class="nav-link" data-route="/create-post">Создать пост</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-group">
+        <ul class="nav-list">
+          <li><a href="/chats.html" class="nav-link" data-route="/chats">Сообщения</a></li>
+          <li><a href="/friends.html" class="nav-link" data-route="/friends">Друзья</a></li>
+          <li><a href="/settings.html" class="nav-link" data-route="/settings">Настройки</a></li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <div class="legal">© <span id="footer-year"></span> Все права защищены 2026</div>
+  </div>
+</footer>
+</div>
+</body>
+</html>
